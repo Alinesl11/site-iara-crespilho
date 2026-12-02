@@ -46,7 +46,7 @@ function showPrivacyNotice() {
 
   }
 
-  if (!choice) {
+  if (!choice && !privacyNotice.open) {
 
     privacyNotice.showModal();
 
@@ -89,6 +89,7 @@ if (securityNotice instanceof HTMLDialogElement && securityNoticeClose) {
   securityNoticeClose.addEventListener("click", () => {
 
     securityNotice.close();
+    showPrivacyNotice();
 
   });
 
