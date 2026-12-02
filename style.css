@@ -1174,6 +1174,258 @@ button {
 }
 
 /* ========================================
+   PRIVACIDADE E DADOS
+======================================== */
+
+.privacy-page {
+  min-height: 100vh;
+  padding: clamp(35px, 8vw, 85px) 0;
+  background:
+    radial-gradient(circle at 90% 5%, rgba(205, 169, 85, 0.12), transparent 28%),
+    var(--cream);
+}
+
+.privacy-page-container {
+  max-width: 900px;
+  padding: clamp(25px, 6vw, 58px);
+  background: var(--white);
+  border-top: 3px solid var(--gold);
+  box-shadow: 0 18px 55px rgba(43, 9, 17, 0.08);
+}
+
+.privacy-page-back {
+  display: inline-block;
+  color: var(--wine);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.privacy-page-back:hover,
+.privacy-page-back:focus-visible {
+  color: var(--wine-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.privacy-page-eyebrow {
+  margin-top: 48px;
+  color: var(--gold);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.privacy-page-container h1 {
+  margin-top: 10px;
+  color: var(--wine-dark);
+  font-family: var(--serif);
+  font-size: clamp(44px, 7vw, 66px);
+  font-weight: 500;
+  line-height: 1;
+}
+
+.privacy-page-container h1 em {
+  color: var(--wine);
+  font-weight: 400;
+}
+
+.privacy-page-intro {
+  max-width: 680px;
+  margin-top: 20px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.privacy-page-container section {
+  margin-top: 34px;
+  padding-top: 25px;
+  border-top: 1px solid rgba(91, 23, 37, 0.16);
+}
+
+.privacy-page-container section h2 {
+  color: var(--wine-dark);
+  font-family: var(--serif);
+  font-size: 27px;
+  font-weight: 500;
+}
+
+.privacy-page-container section p {
+  margin-top: 10px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+}
+
+.privacy-page-container section p + p {
+  margin-top: 12px;
+}
+
+.privacy-page-container section a {
+  color: var(--wine);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.privacy-notice {
+  width: min(610px, calc(100% - 32px));
+  max-height: min(88vh, 680px);
+  max-height: min(88dvh, 680px);
+  margin: auto;
+  padding: clamp(24px, 5vw, 38px);
+  overflow-y: auto;
+  color: var(--white);
+  background: var(--wine-dark);
+  border: 1px solid rgba(205, 169, 85, 0.38);
+  border-radius: 3px;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.4);
+}
+
+.privacy-notice::backdrop {
+  background: rgba(24, 5, 10, 0.78);
+  backdrop-filter: blur(5px);
+}
+
+.privacy-notice-heading {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.privacy-notice-icon {
+  width: 48px;
+  height: 48px;
+  flex: 0 0 48px;
+  display: grid;
+  place-items: center;
+  color: var(--gold-light);
+}
+
+.privacy-notice-icon svg {
+  width: 100%;
+  fill: currentColor;
+}
+
+.privacy-notice-heading h2 {
+  color: var(--white);
+  font-family: var(--serif);
+  font-size: clamp(30px, 5.5vw, 38px);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.privacy-notice-copy {
+  margin: 20px 0 22px 72px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.privacy-notice-copy a {
+  color: var(--gold-light);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.privacy-notice-actions {
+  margin-left: 72px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.privacy-notice-button {
+  min-height: 50px;
+  padding: 10px 18px;
+  color: var(--white);
+  border: 1px solid rgba(205, 169, 85, 0.38);
+  border-radius: 3px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.privacy-notice-accept {
+  color: var(--wine-dark);
+  background: var(--gold);
+  border-color: var(--gold-light);
+  box-shadow: 0 0 0 2px var(--wine-dark), 0 0 0 4px var(--gold);
+}
+
+.privacy-notice-accept:hover,
+.privacy-notice-accept:focus-visible {
+  background: var(--gold-light);
+}
+
+.privacy-notice-reject {
+  background: transparent;
+}
+
+.privacy-notice-reject:hover,
+.privacy-notice-reject:focus-visible {
+  color: var(--wine-dark);
+  background: var(--gold-light);
+  border-color: var(--gold-light);
+}
+
+.privacy-notice-customize {
+  margin: 17px 0 0 72px;
+  padding: 4px 2px;
+  display: block;
+  color: rgba(255, 255, 255, 0.82);
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid rgba(205, 169, 85, 0.5);
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.privacy-notice-customize:hover,
+.privacy-notice-customize:focus-visible {
+  color: var(--gold-light);
+}
+
+.privacy-notice-preferences {
+  margin: 18px 0 0 72px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.privacy-notice-preferences[hidden] {
+  display: none;
+}
+
+.privacy-notice-preferences p {
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.privacy-notice-save {
+  margin-top: 14px;
+  padding: 9px 14px;
+  color: var(--gold-light);
+  background: transparent;
+  border: 1px solid rgba(205, 169, 85, 0.6);
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+.privacy-notice-save:hover,
+.privacy-notice-save:focus-visible {
+  color: var(--wine-dark);
+  background: var(--gold-light);
+}
+
+/* ========================================
    RESPONSIVIDADE
 ======================================== */
 
@@ -1336,6 +1588,38 @@ button {
 @media (max-width: 500px) {
   .security-notice-header {
     padding-left: 20px;
+  }
+
+  .privacy-notice-heading {
+    gap: 15px;
+  }
+
+  .privacy-notice-icon {
+    width: 38px;
+    height: 38px;
+    flex-basis: 38px;
+  }
+
+  .privacy-notice-copy,
+  .privacy-notice-actions,
+  .privacy-notice-customize,
+  .privacy-notice-preferences {
+    margin-left: 0;
+  }
+
+  .privacy-notice-copy {
+    font-size: 12px;
+  }
+
+  .privacy-notice-actions {
+    gap: 9px;
+  }
+
+  .privacy-notice-button {
+    min-height: 46px;
+    padding-right: 10px;
+    padding-left: 10px;
+    font-size: 10px;
   }
 
   .security-notice-content {
